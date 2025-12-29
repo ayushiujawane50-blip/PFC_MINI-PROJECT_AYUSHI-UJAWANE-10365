@@ -1,0 +1,103 @@
+/*
+    MINI PROJECT: TOLL BOOTH VEHICLE COUNT SYSTEM
+    Developed By: Ayushi Ujawane-10365
+    Features:
+    - 1D Array for vehicle counting
+    - Functions, Loops, Conditional Statements
+    - Toll charge system
+    - Total money collection
+    - Receipt generation
+*/
+
+#include <stdio.h>
+
+void showMenu() {
+    printf("\n------ Toll Booth Vehicle Count System ------\n");
+    printf("1. Car  (₹50)\n");
+    printf("2. Bike (₹20)\n");
+    printf("3. Bus  (₹100)\n");
+    printf("4. Truck (₹150)\n");
+    printf("5. Display Total Report\n");
+    printf("6. Exit\n");
+    printf("Enter your choice: ");
+}
+
+void printReceipt(int type, int charge) {
+    printf("\n----- VEHICLE RECEIPT -----\n");
+    switch(type) {
+        case 1: printf("Vehicle: Car\n"); break;
+        case 2: printf("Vehicle: Bike\n"); break;
+        case 3: printf("Vehicle: Bus\n"); break;
+        case 4: printf("Vehicle: Truck\n"); break;
+    }
+    printf("Toll Charge: ₹%d\n", charge);
+    printf("Thank You! Drive Safe.\n");
+}
+
+void displayReport(int count[], int totalMoney) {
+    printf("\n------ TOTAL VEHICLE REPORT ------\n");
+    printf("Cars   : %d\n", count[0]);
+    printf("Bikes  : %d\n", count[1]);
+    printf("Bus    : %d\n", count[2]);
+    printf("Truck  : %d\n", count[3]);
+    printf("-----------------------------------\n");
+    printf("Total Money Collected: ₹%d\n", totalMoney);
+}
+
+int main() {
+    int count[4] = {0, 0, 0, 0};
+    int charges[4] = {50, 20, 100, 150};
+    int choice, totalMoney = 0;
+
+    while (1) {
+        showMenu();
+        scanf("%d", &choice);
+
+        if (choice == 6) {
+            printf("\nExiting Program...\n");
+            displayReport(count, totalMoney);
+            break;
+        }
+
+        if (choice >= 1 && choice <= 4) {
+            count[choice - 1]++;               // Increment vehicle count
+            totalMoney += charges[choice - 1]; // Add money
+            printReceipt(choice, charges[choice - 1]);
+        }
+        else if (choice == 5) {
+            displayReport(count, totalMoney);
+        }
+        else {
+            printf("Invalid Choice! Try Again.\n");
+        }
+    }
+
+    return 0;
+}
+
+/*
+---------------- SAMPLE OUTPUT ----------------
+
+------ Toll Booth Vehicle Count System ------
+1. Car (₹50)
+2. Bike (₹20)
+3. Bus (₹100)
+4. Truck (₹150)
+5. Display Total Report
+6. Exit
+Enter your choice: 1
+
+----- VEHICLE RECEIPT -----
+Vehicle: Car
+Toll Charge: ₹50
+Thank You! Drive Safe.
+
+------ TOTAL VEHICLE REPORT ------
+Cars   : 1
+Bikes  : 0
+Bus    : 0
+Truck  : 0
+Total Money Collected: ₹50
+
+------------------------------------------------
+*/
